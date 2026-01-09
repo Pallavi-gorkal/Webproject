@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pallu's Kitchen</title>
+    <style>
+        body {
+			background-image: url('background.jpg');
+            background-size: cover; /* Ensure the image covers the entire page */
+            background-position: center; /* Center the image */
+            background-attachment: fixed; /* Makes the background fixed while scrolling */
+            height: 100vh; /* Ensure the height covers the full viewport */
+            margin: 0; /* Remove default margin */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+			
+        }
+        header {
+            font-family: Papyrus;
+            color: #FFD700;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+			
+            width: 80%;
+			font-family: Lucida Handwriting;
+            margin: auto;
+            overflow: hidden;
+        }
+        .category {
+			font-family: Lucida Handwriting;
+            margin: 15px 0;
+            background: rgba(255, 223, 0, 0.2);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        h2, h3 {
+		
+            font-size: 16px; /* Smaller font size */
+            padding: 10px;
+            cursor: pointer;
+            margin: 0;
+        }
+		h5{
+		font-family: Arial, sans-serif;
+		color: #FFA500;
+		}
+		h6{
+			color: rgb(204, 153, 0)
+		}
+        .submenu {
+			font-family: "Pacifico", cursive;
+            display: none;
+            margin-top: 10px;
+            padding: 0 10px;
+        }
+        .item {
+			font-family: Lucida Handwriting;
+            margin: 5px 0;
+        }
+        footer {
+		
+            font-weight: bold;
+            color: BLACK;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .calculate {
+			
+            color: BLACK;
+            margin-top: 5px;
+			background: rgba(255, 223, 0, 0.3);
+			padding: 1px;
+			
+        }
+
+        button {
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        /* Modal styles */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+     
+            
+            padding-top: 60px;
+        }
+		.veg{
+			background: rgba(0, 64, 0, 0.75);
+			padding: 1px;
+			width: fit-content;
+			color:white;
+			
+			}
+		.nveg{
+			background: rgba(139, 0, 0, 0.75);
+			padding: 1px;
+			width: fit-content;
+			color:white;
+		
+			}
+		hr {
+            border: 0;
+            height: 2px;
+            background-color: rgba(255, 223, 0, 0.3); /* Golden color */
+            margin: 20px 0; /* Optional: spacing around the line */
+        }
+        .modal-content {
+            background-image: url('background2.jpg');
+			background-size: cover; /* Ensures the image covers the container */
+            background-position: top;
+            margin: 5% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; 
+            max-width: 500px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Pallu's Kitchen</h1>
+	<h6>Delicious Food Delivered to Your Doorstep</h6>
+</header>
+
+<div class="container">
+    <div class="veg">
+        <label><input type="checkbox" id="filterVeg" onchange="filterItems()"> Show Only Veg Items</label>
+	</div>
+	<div class="nveg">
+        <label><input type="checkbox" id="filterNonVeg" onchange="filterItems()"> Show Only Non-Veg Items</label>
+    </div>
+	<h5> *Orders above ₹10000 are only accepted</h5>
+    <div class="category">
+        <h2 onclick="toggleSubmenu('breakfast')">Breakfast</h2>
+        <div id="breakfast" class="submenu">
+            <div class="item" data-type="veg">
+                <span>Idli - ₹5.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="veg">
+                <span>Dosa - ₹40.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="non-veg">
+                <span>Egg Bhurji - ₹15.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="non-veg">
+                <span>Chicken Sandwich - ₹70.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 onclick="toggleSubmenu('soups')">Soups</h2>
+        <div id="soups" class="submenu">
+            <div class="item" data-type="veg">
+                <span>Tomato Soup - ₹30.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="veg">
+                <span>Vegetable Soup - ₹40</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="non-veg">
+                <span>Chicken Soup - ₹60.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="non-veg">
+                <span>Fish Soup - ₹70.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 onclick="toggleSubmenu('starters')">Starters</h2>
+        <div id="starters" class="submenu">
+            <h3>Indian Starters</h3>
+            <div class="item" data-type="veg">
+                <span>Samosa - ₹8.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="veg">
+                <span>Pakoda - ₹5.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+			<div class="item" data-type="non-veg">
+                <span>Chicken Tikka - ₹60.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <h3>Chinese Starters</h3>
+            <div class="item" data-type="non-veg">
+                <span>Chicken Manchurian - ₹60.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="veg">
+                <span>Paneer Manchurian - ₹30.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 onclick="toggleSubmenu('mainCourse')">Main Course</h2>
+        <div id="mainCourse" class="submenu">
+            <h3 onclick="toggleSubmenu('breads')">Breads</h3>
+            
+                <div class="item" data-type="veg">
+                    <span>Naan - ₹15.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+                <div class="item" data-type="veg">
+                    <span>Roti - ₹10.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+				<div class="item" data-type="non-veg">
+                    <span>Keema Paratha - ₹40.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+            
+            <h3 onclick="toggleSubmenu('riceDishes')">Rice Dishes</h3>
+				<div class="item" data-type="veg">
+                    <span>White Rice - ₹20.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+                <div class="item" data-type="veg">
+                    <span>Pulao - ₹40.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+                <div class="item" data-type="non-veg">
+                    <span>Biryani - ₹75.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+            
+            <h3 onclick="toggleSubmenu('curries')">Curries</h3>
+            
+                <div class="item" data-type="non-veg">
+                    <span>Butter Chicken - ₹90.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+                <div class="item" data-type="veg">
+                    <span>Paneer Tikka Masala - ₹70.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+            
+            <h3 onclick="toggleSubmenu('dals')">Dals & Sambars</h3>
+            
+                <div class="item" data-type="veg">
+                    <span>Dal Makhani - ₹30.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+                <div class="item" data-type="veg">
+                    <span>Sambar - ₹25.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+				<div class="item" data-type="non-veg">
+                    <span>Meen saaru - ₹50.00</span>
+                    <input type="number" placeholder="Qty" min="0">
+                </div>
+            
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 onclick="toggleSubmenu('desserts')">Desserts</h2>
+        <div id="desserts" class="submenu">
+            <div class="item" data-type="veg">
+                <span>Gulab Jamun - ₹5.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="veg">
+                <span>Jalebi - ₹4.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="veg">
+                <span>Ras Malai - ₹6.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="veg">
+                <span>Barfi - ₹5.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+            <div class="item" data-type="veg">
+                <span>Kheer - ₹4.00</span>
+                <input type="number" placeholder="Qty" min="0">
+            </div>
+        </div>
+    </div>
+
+    <div class="calculate">
+		<span style="font-weight: bold;">Number of Plates : </span>
+        <input type="number" id="numPlates" placeholder="Number of Plates" min="1">
+        <span style="font-weight: bold;">Date of Delivery:</span>
+        <input type="date" id="deliveryDate" required>
+        
+       
+        <button onclick="calculateGrandTotal()">Calculate Grand Total</button>
+		<h3>Cost per Plate:</h3>
+        <span id="totalCost">₹0.00</span>
+        <h3>Grand Total:</h3>
+        <span id="grandTotal">₹0.00</span>
+		<hr>
+        <button id="orderButton" class="disabled" onclick="openModal()" disabled>Order Now</button>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Customer Details</h2>
+        <form id="orderForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required><br><br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" required><br><br>
+            <label for="address">Address:</label>
+            <input type="text" id="address" required><br><br>
+            <label for="upiId">UPI ID:</label>
+            <input type="text" id="upiId" required><br><br>
+            <label for="paymentMethod">Payment Method:</label>
+            <select id="paymentMethod">
+                <option value="phonepe">PhonePe</option>
+                <option value="amazon">Amazon Pay</option>
+                <option value="paytm">Paytm</option>
+            </select><br><br>
+            <button type="button" onclick="processPayment()">Initiate Payment</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>Rajankunte, Bengaluru </p>
+    <p>Contact: (+91) 9999999999</p>
+</footer>
+
+<script>
+    function toggleSubmenu(id) {
+        const submenu = document.getElementById(id);
+        const isVisible = submenu.style.display === 'block';
+        
+        // Hide all submenus
+        document.querySelectorAll('.submenu').forEach(sub => {
+            sub.style.display = 'none';
+        });
+        
+        // If the clicked submenu was not visible, show it
+        if (!isVisible) {
+            submenu.style.display = 'block';
+        }
+    }
+
+    function filterItems() {
+        const filterVeg = document.getElementById('filterVeg').checked;
+        const filterNonVeg = document.getElementById('filterNonVeg').checked;
+
+        document.querySelectorAll('.item').forEach(item => {
+            const itemType = item.getAttribute('data-type');
+            if ((filterVeg && itemType === 'veg') || (filterNonVeg && itemType === 'non-veg') || (!filterVeg && !filterNonVeg)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    function calculateGrandTotal() {
+        const items = document.querySelectorAll('.item');
+        let total = 0;
+        let orderDetails = [];
+
+        items.forEach(item => {
+            const priceText = item.querySelector('span').innerText;
+            const price = parseFloat(priceText.split('- ₹')[1]);
+            const qty = parseInt(item.querySelector('input').value) || 0;
+
+            if (qty > 0) {
+                total += price * qty;
+                orderDetails.push(`${item.querySelector('span').innerText} (Qty: ${qty})`);
+            }
+        });
+		
+        const numPlates = parseInt(document.getElementById('numPlates').value) || 0;
+        const grandTotal = total * numPlates;
+
+        document.getElementById('totalCost').innerText = `₹${total.toFixed(2)}`;
+        document.getElementById('grandTotal').innerText = `₹${grandTotal.toFixed(2)}`;
+		const deliveryDate = document.getElementById('deliveryDate').value;
+		const today = new Date().toISOString().split('T')[0];
+		
+        // Store order details for later use
+        window.orderDetails = orderDetails;
+
+        // Enable/Disable order button based on grand total
+        const orderButton = document.getElementById('orderButton');
+		const isDeliveryDateValid = deliveryDate >= today;
+		if (grandTotal < 10000){
+			alert("Order not possible as order total is less than ₹10000")
+			}
+		if (!(isDeliveryDateValid)) {
+			alert("Please select valid order date")
+			}
+        if (grandTotal > 10000 && isDeliveryDateValid) {
+            orderButton.disabled = false;
+            orderButton.classList.remove('disabled');
+			
+        } else {
+            orderButton.disabled = true;
+            orderButton.classList.add('disabled');
+        }
+
+      
+    }
+
+
+
+    function openModal() {
+        document.getElementById('orderModal').style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('orderModal').style.display = 'none';
+    }
+	function checkFormFilled() {
+    // Get the form element
+    const form = document.getElementById("orderForm");
+    
+    // Check all input fields
+    const inputs = form.querySelectorAll("input, select"); // Select all input and select elements
+    
+    // Loop through all the input fields and check if they are filled
+    for (let i = 0; i < inputs.length; i++) {
+        if (!inputs[i].value.trim()) {  // Check if the value is empty or just spaces
+            alert("Please fill out all fields.");
+            return false; // Return false to prevent form submission
+        }
+    }
+    
+    // If everything is filled, return true to allow form submission
+    return true;
+}
+
+
+    function processPayment() {
+	if (checkFormFilled()) {
+        // Proceed with payment processing or any other action
+        alert("Form submitted! Proceeding with payment.");
+        // You can add your payment processing code here
+    
+        const grandTotal = document.getElementById('grandTotal').innerText;
+        
+        // Simulate payment processing
+        setTimeout(() => {
+            alert('Payment of ' + grandTotal + ' initiated.\nOrder placed successfully!\n' + 
+                  'Items ordered:\n' + window.orderDetails.join('\n'));
+            closeModal();
+        }, 7000); // 7 seconds wait
+    
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+        const modal = document.getElementById('orderModal');
+        if (event.target == modal) {
+            closeModal();
+        }
+		}
+		}
+    }
+</script>
+
+</body>
+</html>
